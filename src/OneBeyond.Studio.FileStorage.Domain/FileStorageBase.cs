@@ -211,18 +211,23 @@ public abstract class FileStorageBase : IFileStorage
         }
     }
 
+    /// <inheritdoc/>
     public Task DeleteFileAsync(
         FileRecord.ID fileId,
         CancellationToken cancellationToken = default)
-        => DoDeleteFileContentAsync(fileId, cancellationToken);
+    {
+        EnsureArg.IsNotDefault(fileId, nameof(fileId));
 
-    /// <summary>
-    /// Provide url to download a file directly
-    /// </summary>
-    /// <param name="fileId">Id of the file</param>
-    /// <returns>Url to the file with read permissions</returns>
+        return DoDeleteFileContentAsync(fileId, cancellationToken);
+    }
+
+    /// <inheritdoc/>
     public Task<Uri> GetFileUrlAsync(FileRecord.ID fileId, CancellationToken cancellationToken = default)
-        => DoGetFileUrlAsync(fileId, cancellationToken);
+    {
+        EnsureArg.IsNotDefault(fileId, nameof(fileId));
+
+        return DoGetFileUrlAsync(fileId, cancellationToken);
+    }
 
     /// <summary>
     /// Provide url to download a file directory

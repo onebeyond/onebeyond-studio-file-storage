@@ -107,6 +107,7 @@ public interface IFileStorage
     /// </summary>
     /// <param name="fileId">Id of the file to delete</param>
     /// <returns></returns>
+    /// <exception cref="ArgumentException"><paramref name="fileId"/> is the default value.</exception>
     Task DeleteFileAsync(
         FileRecord.ID fileId,
         CancellationToken cancellationToken = default);
@@ -115,7 +116,8 @@ public interface IFileStorage
     /// Provide url to download a file directly.
     /// </summary>
     /// <param name="fileId">Id of the file</param>
-    /// <returns>Url to the file with read permissions</returns>
+    /// <returns>A URL with read permission for the file.</returns>
+    /// <exception cref="ArgumentException"><paramref name="fileId"/> is the default value.</exception>
     Task<Uri> GetFileUrlAsync(
         FileRecord.ID fileId,
         CancellationToken cancellationToken = default);
