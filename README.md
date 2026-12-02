@@ -18,7 +18,7 @@ At this moment, we support two types of storage:
 
 ### Supported .NET version:
 
-10.0
+11.0
 
 ### Installation
 
